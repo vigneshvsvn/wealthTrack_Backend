@@ -1,0 +1,100 @@
+{
+  "users": [
+    {
+      "key": "demo-user",
+      "userCode": "USR-DEMO-001",
+      "firstName": "Avery",
+      "lastName": "Taylor",
+      "email": "avery@example.com",
+      "password": "DemoPass123",
+      "role": "USER",
+      "status": "ACTIVE",
+      "currency": "INR"
+    },
+    {
+      "key": "demo-admin",
+      "userCode": "USR-DEMO-ADMIN",
+      "firstName": "Morgan",
+      "lastName": "Admin",
+      "email": "admin@example.com",
+      "password": "AdminPass123",
+      "role": "ADMIN",
+      "status": "ACTIVE",
+      "currency": "INR"
+    }
+  ],
+  "categories": [
+    { "key": "salary", "name": "Salary", "type": "INCOME", "icon": "salary", "isActive": true },
+    { "key": "food", "name": "Food", "type": "EXPENSE", "icon": "food", "isActive": true },
+    { "key": "transport", "name": "Transport", "type": "EXPENSE", "icon": "transport", "isActive": true },
+    { "key": "investment", "name": "Investment", "type": "SAVINGS", "icon": "investment", "isActive": true }
+  ],
+  "transactions": [
+    {
+      "userKey": "demo-user",
+      "categoryKey": "salary",
+      "type": "INCOME",
+      "amount": 75000,
+      "date": "2026-11-01T09:00:00.000Z",
+      "note": "Monthly salary"
+    },
+    {
+      "userKey": "demo-user",
+      "categoryKey": "food",
+      "type": "EXPENSE",
+      "amount": 1250,
+      "date": "2026-11-08T13:30:00.000Z",
+      "note": "Groceries"
+    },
+    {
+      "userKey": "demo-user",
+      "categoryKey": "transport",
+      "type": "EXPENSE",
+      "amount": 950,
+      "date": "2026-11-12T18:15:00.000Z",
+      "note": "Metro and cab"
+    },
+    {
+      "userKey": "demo-user",
+      "categoryKey": "investment",
+      "type": "SAVINGS",
+      "amount": 10000,
+      "date": "2026-11-15T10:00:00.000Z",
+      "note": "Monthly investment"
+    }
+  ],
+  "budgets": [
+    {
+      "userKey": "demo-user",
+      "categoryKey": "food",
+      "amount": 12000,
+      "month": 11,
+      "year": 2026
+    },
+    {
+      "userKey": "demo-user",
+      "categoryKey": "transport",
+      "amount": 5000,
+      "month": 11,
+      "year": 2026
+    }
+  ],
+  "savingsGoals": [
+    {
+      "userKey": "demo-user",
+      "goalName": "Emergency Fund",
+      "targetAmount": 100000,
+      "currentAmount": 35000,
+      "targetDate": "2027-03-31T00:00:00.000Z",
+      "status": "ACTIVE"
+    },
+    {
+      "userKey": "demo-user",
+      "goalName": "Vacation",
+      "targetAmount": 50000,
+      "currentAmount": 50000,
+      "targetDate": "2026-12-31T00:00:00.000Z",
+      "status": "COMPLETED"
+    }
+  ]
+}
