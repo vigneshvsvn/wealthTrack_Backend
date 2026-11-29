@@ -149,6 +149,10 @@ router.get("/", authMiddleware, transactionController.getTransactions);
  *               note:
  *                 type: string
  *                 example: Weekly groceries
+ *               savingsGoalId:
+ *                 type: string
+ *                 nullable: true
+ *                 description: Optional goal linked to a SAVINGS transaction
  *     responses:
  *       201:
  *         description: Transaction created successfully.
@@ -276,6 +280,10 @@ router.get("/:id", authMiddleware, transactionController.getTransactionById);
  *                 format: date-time
  *               note:
  *                 type: string
+ *               savingsGoalId:
+ *                 type: string
+ *                 nullable: true
+ *                 description: Optional goal ID; null unlinks a linked savings transaction
  *     responses:
  *       200:
  *         description: Transaction updated successfully.

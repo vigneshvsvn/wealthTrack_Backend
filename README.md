@@ -86,6 +86,10 @@ payloads, see the [API reference](docs/api.md).
   frontend Admin Dashboard; user-facing category lists include active records
   only, while `GET /api/v1/categories/management` lets administrators review
   active and inactive records.
+- Savings transactions can optionally link to one of the current user's goals
+  by sending `savingsGoalId`. Linked goal `currentAmount` and `status` are
+  recalculated when linked transactions are created, edited, moved, unlinked,
+  or deleted.
 - The application connects to MongoDB before it starts listening.
 - Supply secrets and connection strings through environment variables; do not
   commit credentials.

@@ -104,6 +104,12 @@ const options = {
             amount: { type: "number", example: 125.5 },
             date: { type: "string", format: "date-time" },
             note: { type: "string", example: "Weekly groceries" },
+            savingsGoalId: {
+              type: "string",
+              nullable: true,
+              example: "665f1a2b3c4d5e6f7890abcf",
+              description: "Savings goal linked to a SAVINGS transaction",
+            },
             createdAt: { type: "string", format: "date-time" },
             updatedAt: { type: "string", format: "date-time" },
           },

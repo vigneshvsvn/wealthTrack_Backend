@@ -13,12 +13,13 @@ WealthTrack is a personal-finance API. Its current feature areas are:
   active categories; the admin management list includes active and inactive
   categories.
 - **Transactions** — create, list, retrieve, update, and delete income, expense,
-  and savings records.
+  and savings records. Savings records can optionally link to a savings goal,
+  and goal totals are recalculated automatically.
 - **Budgets** — create, list, retrieve, update, delete, and calculate budget
   utilization.
 - **Savings goals** — create, list, retrieve, update, and delete savings goals.
 - **Dashboard** — transaction totals, monthly trends, high-spend categories,
-  and recent transactions.
+  recent transactions, and net balance (`income - expense - savings`).
 
 The route modules also contain Swagger/OpenAPI annotations. See the
 [API reference](api.md) or the running [Swagger UI](http://localhost:5000/api-docs).

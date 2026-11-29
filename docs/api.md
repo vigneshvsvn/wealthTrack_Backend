@@ -128,13 +128,17 @@ Create payload:
   "type": "EXPENSE",
   "amount": 42.5,
   "date": "2026-11-09T12:00:00.000Z",
-  "note": "Lunch"
+  "note": "Lunch",
+  "savingsGoalId": null
 }
 ```
 
 The create validator requires `categoryId`, `type`, `amount`, and `date`;
 `type` must be `INCOME`, `EXPENSE`, or `SAVINGS`, and `amount` must be at least
-1. `note` is optional.
+1. `note` is optional. `savingsGoalId` is optional and is valid only for a
+savings transaction. When supplied, it must belong to the authenticated user.
+Creating, editing, moving, unlinking, or deleting a linked savings transaction
+recalculates the goal's `currentAmount` and `status`.
 
 The list endpoint supports these query parameters:
 
@@ -194,7 +198,8 @@ Create fields: `goalName`, `targetAmount`, and `targetDate`. The goal name and
 target date are required; target amount must be at least 1. Updates accept
 those fields optionally and require at least one recognized field. The model
 initializes `currentAmount` to `0` and `status` to `ACTIVE`; the current API
-does not expose a field to directly update `currentAmount`.
+automatically recalculates `currentAmount` from linked `SAVINGS` transactions.
+Directly updating `currentAmount` is not exposed.
 
 ## Dashboard
 
@@ -207,6 +212,8 @@ transaction and goal records.
 | `GET` | `/dashboard/monthly-trend` | Monthly income and expense aggregates |
 | `GET` | `/dashboard/top-spending-categories` | Up to five expense categories ranked by spend |
 | `GET` | `/dashboard/recent-transactions` | Up to five most recently created transactions |
+
+`netBalance` is calculated as `totalIncome - totalExpense - totalSavings`.
 
 ## Status codes
 

@@ -42,6 +42,7 @@ erDiagram
         number amount
         date date
         string note
+        ObjectId savingsGoalId FK
         date createdAt
         date updatedAt
     }
@@ -74,6 +75,7 @@ erDiagram
     USER ||--o{ SAVINGS_GOAL : owns
     CATEGORY ||--o{ TRANSACTION : classifies
     CATEGORY ||--o{ BUDGET : limits
+    SAVINGS_GOAL o|--o{ TRANSACTION : receives
 ```
 
 `ObjectId` fields are Mongoose references rather than embedded subdocuments.
@@ -89,6 +91,7 @@ the referenced ID in service queries.
 | User → SavingsGoal | One-to-many | `SavingsGoal.userId` is required |
 | Category → Transaction | One-to-many | `Transaction.categoryId` is required |
 | Category → Budget | One-to-many | `Budget.categoryId` is required |
+| SavingsGoal → Transaction | One-to-many | Optional `Transaction.savingsGoalId` for a `SAVINGS` transaction |
 | User + Category + month + year | One unique budget | A compound unique index prevents duplicates |
 
 No foreign-key cascade is configured in MongoDB/Mongoose. The application
@@ -153,6 +156,7 @@ Transport, and Investment. It does not contain the full suggested list.
 | `amount` | Required number; schema minimum is `0` (create validation minimum is `1`) |
 | `date` | Required date |
 | `note` | Optional trimmed string |
+| `savingsGoalId` | Optional SavingsGoal reference; used only by `SAVINGS` transactions |
 
 List and detail reads populate category name/type/icon. Transaction ownership
 is enforced by including the authenticated user's ID in service lookups and
@@ -184,9 +188,11 @@ operations are scoped to the current user.
 | `targetDate` | Required date |
 | `status` | `ACTIVE` or `COMPLETED`; defaults to `ACTIVE` |
 
-When a goal is updated, the service sets its status to `COMPLETED` if
-`currentAmount >= targetAmount`; otherwise it sets the status to `ACTIVE`.
-There is currently no API operation for updating `currentAmount`.
+When a linked savings transaction is created, edited, moved, unlinked, or
+deleted, the transaction service aggregates all `SAVINGS` transactions with that
+goal ID and updates `currentAmount`. The goal status becomes `COMPLETED` when
+`currentAmount >= targetAmount`; otherwise it remains `ACTIVE`. Direct
+`currentAmount` updates are not exposed by the goal API.
 
 ## Relationships and ownership
 
