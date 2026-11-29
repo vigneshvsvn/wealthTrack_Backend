@@ -29,8 +29,6 @@ app.use(morgan("combined"));
  * @swagger
  * /health:
  *   get:
- *     servers:
- *       - url: http://localhost:5000
  *     tags:
  *       - Health
  *     summary: Check API health

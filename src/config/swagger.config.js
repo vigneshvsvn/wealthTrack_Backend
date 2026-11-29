@@ -1,5 +1,14 @@
 const swaggerJsDoc = require("swagger-jsdoc");
 
+const serverOrigin = (
+  process.env.API_BASE_URL ||
+  process.env.RENDER_EXTERNAL_URL ||
+  "http://localhost:5000"
+).replace(/\/+$/, "");
+const apiServerUrl = serverOrigin.endsWith("/api/v1")
+  ? serverOrigin
+  : `${serverOrigin}/api/v1`;
+
 const options = {
   definition: {
     openapi: "3.0.0",
@@ -14,7 +23,7 @@ const options = {
 
     servers: [
       {
-        url: "http://localhost:5000/api/v1",
+        url: apiServerUrl,
       },
     ],
 
@@ -166,5 +175,9 @@ const options = {
 };
 
 const swaggerSpec = swaggerJsDoc(options);
+
+if (swaggerSpec.paths["/health"]?.get) {
+  swaggerSpec.paths["/health"].get.servers = [{ url: serverOrigin }];
+}
 
 module.exports = swaggerSpec;

@@ -92,9 +92,11 @@ with a disposable development database.
 | `http://localhost:5000/api-docs` | Swagger UI |
 | `http://localhost:5000/api/v1` | Versioned API prefix (not a single endpoint) |
 
-The OpenAPI server definition currently names `http://localhost:5000/api/v1`.
-If the service runs on a different host or port, select or configure the
-appropriate server URL in Swagger UI.
+Swagger uses `API_BASE_URL` when configured, otherwise it detects Render's
+`RENDER_EXTERNAL_URL`, and falls back to `http://localhost:5000` for local
+development. `API_BASE_URL` should be the service origin or API base URL, for
+example `https://wealthtrack-backend.onrender.com` or
+`https://wealthtrack-backend.onrender.com/api/v1`.
 
 ## Security and operations notes
 
